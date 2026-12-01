@@ -46,5 +46,5 @@ public static class Util
         return input;
     }
 
-    public static string[] InputLines(int puzzle, int year = 2026) => InputText(puzzle, year).Split(["\n", "\r\n"], StringSplitOptions.None);
+    public static string[] InputLines(int puzzle, int year = 2026) => InputText(puzzle, year).Split(["\n", "\r\n"], StringSplitOptions.RemoveEmptyEntries);
 }
