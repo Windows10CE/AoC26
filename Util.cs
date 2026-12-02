@@ -19,16 +19,16 @@ namespace Windows10CE.AoC26;
 
 public static class Util
 {
-    public static string InputText(int puzzle, int year = 2026)
+    private static string AssertInput(int puzzle, int year)
     {
         var path = $"inputs/{year}/{puzzle}.txt";
-        
+
         if (File.Exists(path))
         {
-            return File.ReadAllText(path);
+            return path;
         }
-
-        Directory.CreateDirectory($"inputs/{year}");
+        
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         var configuration = new ConfigurationBuilder().AddUserSecrets(typeof(Util).Assembly, optional: false, reloadOnChange: false).Build();
         
@@ -43,8 +43,19 @@ public static class Util
         using var response = client.Send(new HttpRequestMessage(HttpMethod.Get, $"{year}/day/{puzzle}/input"));
         var input = new StreamReader(response.Content.ReadAsStream()).ReadToEnd();
         File.WriteAllText(path, input);
-        return input;
+
+        return path;
+    }
+    
+    public static string InputText(int puzzle, int year = 2026)
+    {
+        var path = AssertInput(puzzle, year);
+        return File.ReadAllText(path).Trim();
     }
 
-    public static string[] InputLines(int puzzle, int year = 2026) => InputText(puzzle, year).Split(["\n", "\r\n"], StringSplitOptions.RemoveEmptyEntries);
+    public static string[] InputLines(int puzzle, int year = 2026)
+    {
+        var path = AssertInput(puzzle, year);
+        return File.ReadAllLines(path);
+    }
 }
