@@ -30,12 +30,12 @@ foreach (var step in input)
 }
 Console.WriteLine(distance);
 
-var values = input.ToLookup(x => x);
+var values = input.CountBy(x => x).ToDictionary();
 ReadOnlySpan<char> order = ['r', 'v', 'b', 'g', 'y', 'o'];
 distance = 0;
 foreach (var c in order)
 {
-    if (!values.Contains(c)) continue;
+    if (!values.TryGetValue(c, out var count)) continue;
     var value = c switch
     {
         'r' => 0,
@@ -46,7 +46,6 @@ foreach (var c in order)
         'v' => 5,
         _ => throw new UnreachableException(),
     };
-    var count = values[c].Count();
     for (var i = 0; i < count; i++)
     {
         var current = distance % 6;
