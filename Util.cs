@@ -47,10 +47,11 @@ public static class Util
         return path;
     }
     
-    public static string InputText(int puzzle, int year = 2026)
+    public static string InputText(int puzzle, int year = 2026, bool trim = true)
     {
         var path = AssertInput(puzzle, year);
-        return File.ReadAllText(path).Trim();
+        var text = File.ReadAllText(path);
+        return trim ? text.Trim() : text;
     }
 
     public static string[] InputLines(int puzzle, int year = 2026)

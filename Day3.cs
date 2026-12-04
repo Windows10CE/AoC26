@@ -1,4 +1,4 @@
-#!/usr/bin/env python3 dotnet
+#!/usr/bin/env dotnet
 #:include Util.cs
 
 var input = InputLines(3);
