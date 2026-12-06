@@ -5,6 +5,7 @@
 #:property NoWarn=$(NoWarn);CS8500
 #:property PublishAot=false
 #:property InvariantGlobalization=true
+#:property CheckForOverflowUnderflow=true
 
 #:package Microsoft.Extensions.Configuration@11.0.0
 #:package Microsoft.Extensions.Configuration.UserSecrets@11.0.0
