@@ -26,20 +26,19 @@ foreach (var line in input)
 var corners = nodes.Values.Where(node => node.Edges.Count == 2).ToHashSet();
 var cornerPaths = corners.ToDictionary(static corner => corner, static corner => dijkstras(corner));
 
-var cornerPathSets = cornerPaths.Values.Select(static paths => paths.Select(path => (End: path.Key, Cost: path.Value.Count)));
-var middleNode = cornerPathSets.Aggregate(static (acc, next) => acc.Intersect(next)).Single();
+var cornerPathCostSets = cornerPaths.Values.Select(static paths => paths.Select(path => (End: path.Key, Cost: path.Value.Count)));
+var middleNode = cornerPathCostSets.Aggregate(static (acc, next) => acc.Intersect(next)).Single();
 Console.WriteLine(middleNode.End.Id);
 
+// sorting by ID here just to make it stable
 var origin = corners.MinBy(node => node.Id)!;
 var axes = cornerPaths[origin].Where(node => corners.Contains(node.Key)).OrderBy(static corner => corner.Value.Count).ThenBy(static corner => corner.Key.Id).Take(1..3).ToArray();
 var (xAxis, yAxis) = (axes[0], axes[1]);
 
-xAxis.Key.X = 0;
 foreach (var (index, node) in xAxis.Value.Index())
 {
     node.X = index;
 }
-yAxis.Key.Y = 0;
 foreach (var (index, node) in yAxis.Value.Index())
 {
     node.Y = index;
@@ -78,10 +77,10 @@ Console.WriteLine(nodes[2026]);
 
 static Dictionary<Node, ImmutableList<Node>> dijkstras(Node start)
 {
-    var queue = new Queue<(Node Node, ImmutableList<Node> Path)>(start.Edges.Select(static node => (node, (ImmutableList<Node>)[node])));
+    var queue = new Queue<(Node Node, ImmutableList<Node> Path)>(start.Edges.Select(node => (node, (ImmutableList<Node>)[start, node])));
     var result = new Dictionary<Node, ImmutableList<Node>>
     {
-        { start, [] },
+        { start, [start] },
     };
     while (queue.TryDequeue(out var next))
     {
