@@ -1,8 +1,6 @@
 ﻿#!/usr/bin/env dotnet
 #:include Util.cs
 
-using System.Diagnostics;
-
 var input = InputText(5);
 
 var instructions = input.Split(' ').Select(x => parse(x)).Distinct().ToArray();
@@ -38,7 +36,6 @@ static long apply(Instruction instruction, long current)
             Replace replace => long.Parse(current.ToString().Replace(replace.Start, replace.End)),
             Octal => long.Parse(Convert.ToString(current, 8)),
             Backspace => current < 10 ? 0 : long.Parse(current.ToString().AsSpan(..^1)),
-            _ => throw new UnreachableException(),
         };
         return next < 10_000 ? next : current;
     }
