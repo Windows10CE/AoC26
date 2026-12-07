@@ -14,6 +14,7 @@
 global using Windows10CE.AoC26;
 global using static Windows10CE.AoC26.Util;
 using System.Net;
+using System.Runtime.InteropServices;
 using Microsoft.Extensions.Configuration;
 
 namespace Windows10CE.AoC26;
@@ -59,5 +60,21 @@ public static class Util
     {
         var path = AssertInput(puzzle, year);
         return File.ReadAllLines(path);
+    }
+}
+
+public static class Extensions
+{
+    extension<TKey, TValue>(Dictionary<TKey, TValue> dict) where TKey : notnull where TValue : new()
+    {
+        public TValue GetValueOrAddDefault(TKey key)
+        {
+            ref var value = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+            if (!exists)
+            {
+                value = new();
+            }
+            return value!;
+        }
     }
 }
