@@ -65,6 +65,18 @@ public static class Util
 
 public static class Extensions
 {
+    extension<TKey, TValue>(Dictionary<TKey, TValue> dict) where TKey : notnull
+    {
+        public TValue GetOrAddValue(TKey key, Func<TKey, TValue> func)
+        {
+            ref var value = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+            if (!exists)
+            {
+                value = func(key);
+            }
+            return value!;
+        }
+    }
     extension<TKey, TValue>(Dictionary<TKey, TValue> dict) where TKey : notnull where TValue : new()
     {
         public TValue GetValueOrAddDefault(TKey key)
